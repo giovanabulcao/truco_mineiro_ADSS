@@ -4,7 +4,7 @@
 
 - _(preencher com o nome e o RA dos integrantes)_
 
-> Projeto adaptado do repositório [JamilyGSS/analise_sistemas_truco](https://github.com/JamilyGSS/analise_sistemas_truco) (Truco Paulista). Veja `ANALISE_DO_REPOSITORIO.md` para o que mudou e por quê.
+> Projeto adaptado do repositório [JamilyGSS/analise_sistemas_truco](https://github.com/JamilyGSS/analise_sistemas_truco) (Truco Paulista). Veja `ANALISE_DO_REPOSITORIO.md` para a comparação entre a referência paulista e este projeto mineiro.
 
 ## Como ler este documento
 
