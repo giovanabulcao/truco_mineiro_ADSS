@@ -20,6 +20,11 @@ A descrição detalhada está em [`docs/RegrasDeNegocio.md`](docs/RegrasDeNegoci
 
 - **HTML:** estrutura da página.
 - **CSS:** aparência, organização e animações.
-- **JavaScript puro (vanilla):** regras, turnos, bots e interação. 
+- **JavaScript puro (vanilla):** regras, turnos, bots e interação.
+
+
+## Responsáveis
+- Cintia da Silva Bulcão -- Ra145107
+- Giovana da Silva BUlcão -- Ra144325
 
 
