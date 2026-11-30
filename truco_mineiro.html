@@ -1,0 +1,179 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Truco Mineiro</title>
+<style>
+:root{--bg:#edf0f8;--paper:#fff;--ink:#202744;--muted:#69738e;--accent:#5949cc;--a:#087e91;--b:#b64d76;--line:#dce1ef;--cw:clamp(44px,min(9vw,10vh),80px);font-family:system-ui,sans-serif;color:var(--ink);color-scheme:light}*{box-sizing:border-box}html,body{margin:0;min-height:100%;height:100%}[hidden]{display:none!important}body{background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;padding:20px;overflow:hidden}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:12px;padding:11px 16px;font-weight:650;min-height:44px}button:hover{background:#f0efff;border-color:var(--accent)}button:focus-visible,.c:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8477f3;outline-offset:3px}.ok,#bt{background:var(--accent);color:white;border-color:transparent}.ok:hover,#bt:hover{background:#4839b4}.no{color:#a13258;background:#fff0f4}.marca{font-size:20px;margin:0;letter-spacing:-.7px}.marca span{color:var(--accent)}.top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:var(--muted);text-transform:uppercase}.tools{display:flex;gap:6px;flex-wrap:wrap}.tools button{padding:7px 12px;font-size:13px}.placar{grid-column:2;grid-row:2/4;background:white;border:1px solid var(--line);border-radius:22px;padding:22px;overflow:auto;display:flex;flex-direction:column;gap:20px}.placar h2{font-size:15px;margin:0 0 12px}.sc{display:grid;gap:10px}.team{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}.team small{font-size:12px;overflow-wrap:anywhere}.team b{font-size:36px;line-height:1;font-variant-numeric:tabular-nums}.t0{background:#e9f8fa;color:var(--a)}.t1{background:#fff0f5;color:var(--b)}.mid{padding:14px;background:#f1efff;border-radius:14px}.chip{font-weight:800;color:#493ab1;font-size:18px}.dot{display:inline-block;width:26px;height:6px;border-radius:5px;background:#d6d3ed;margin:8px 4px 0 0}.d0{background:var(--a)}.d1{background:var(--b)}.dt{background:#9299ad}.man p{font-size:12px;color:var(--muted);margin:-8px 0 14px}#mn{display:grid;grid-template-columns:1fr 1fr;gap:12px}#mn>div{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700}.sm{--cw:33px}.hint{font-size:12px;color:var(--muted);margin-top:auto;line-height:1.6}
+main{grid-column:1;grid-row:2;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:18px;border-radius:24px;background:#252b4c;color:white;overflow:hidden}.opponents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.seat{position:relative;min-width:0;text-align:center}.opponents .seat{background:#343b60;border:1px solid #4a5277;border-radius:14px;padding:10px 5px}.nm{display:block;font-size:12px;font-weight:700;overflow-wrap:anywhere}.s0 .nm{color:#8fe4ed}.s1 .nm{color:#ffb9d2}.seat.turn{outline:2px solid #bcb5ff;background:#414778}.seat.turn .nm::before{content:'● ';color:#d3caff}.bk{display:flex;justify-content:center;margin-top:8px;min-height:34px}.bk .c{--cw:24px;margin-left:-9px}.bk .c:first-child{margin-left:0}.center{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:center;gap:8px;background:#2d3456;border:1px solid #444c70;border-radius:18px;padding:14px;position:relative}.tabletitle{grid-column:1/-1;text-align:center;color:#bfc7e3;font-size:11px;font-weight:750;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}.lane{text-align:center;min-width:0}.lane label{display:block;font-size:10px;color:#c0c8e4;margin-bottom:7px;overflow-wrap:anywhere}.slot{margin:auto;width:var(--cw);height:calc(var(--cw)*1.45);border:1px dashed #687394;border-radius:10px;display:flex;flex-direction:column;align-items:center}.slot small{font-size:10px;color:white;background:#424b72;border-radius:4px;padding:1px 4px}.player{display:flex;align-items:center;justify-content:center;gap:20px;padding:8px;border-radius:15px}.player .identity{min-width:90px;text-align:left}.player .identity small{display:block;color:#c0c8e4;font-size:11px}.mine{display:flex;justify-content:center;gap:12px;min-height:calc(var(--cw)*1.45)}.c{width:var(--cw);height:calc(var(--cw)*1.45);flex:none;position:relative;background:#fff;color:#202744;border:1px solid #d5d9e8;border-radius:9px;box-shadow:0 3px 8px #1114;font:800 calc(var(--cw)*.28)/1 system-ui;user-select:none}.c.r{color:#bd345c}.c i{position:absolute;font-style:normal;text-align:center}.c .a{top:5px;left:5px}.c .b{bottom:5px;right:5px;transform:rotate(180deg)}.c .m{inset:0;display:grid;place-items:center;font-size:calc(var(--cw)*.6)}.c.man{border:2px solid #9c83f9;box-shadow:0 0 0 2px #bba9ff66}.back{background:radial-gradient(circle,#a9a0f6 1px,transparent 2px) 0 0/8px 8px,#6555b9;border:3px solid #e2dcff}.mine .c{cursor:pointer;transition:transform .15s}.mine:not(.off) .c:hover{transform:translateY(-8px)}.mine.off .c{opacity:.65;cursor:default}.drop{animation:appear .2s ease-out}@keyframes appear{from{transform:scale(.85);opacity:0}}.bub{position:absolute;top:0;left:50%;transform:translate(-50%,-65%);z-index:5;opacity:0;pointer-events:none;background:white;color:var(--ink);padding:5px 10px;border-radius:8px;white-space:nowrap;font-weight:700}.bub.on{opacity:1}#bn{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);z-index:7;background:#fff;color:var(--ink);border-radius:12px;padding:12px 20px;box-shadow:0 8px 30px #0005;opacity:0;pointer-events:none;text-align:center;font-weight:800;max-width:90%}#bn.on{opacity:1}.bar{grid-column:1;grid-row:3;display:flex;gap:10px;position:relative}.bar button{flex:1}#bt{flex:1.5}#bt.x{opacity:.55}#bc.on{background:#e1dcff;border-color:var(--accent);color:var(--accent)}#sg{position:absolute;bottom:calc(100% + 8px);left:0;right:0;background:white;border:1px solid var(--line);padding:12px;border-radius:14px;display:flex;gap:8px;flex-wrap:wrap;z-index:10;box-shadow:0 8px 24px #0002}.dr{position:fixed;right:0;top:0;bottom:0;width:min(400px,94vw);background:white;padding:24px;overflow:auto;z-index:20;transform:translateX(105%);transition:.2s;box-shadow:0 0 30px #0002}.dr.open{transform:none}.dr h3{margin:0 0 18px}.dr p,.lg{font-size:14px;line-height:1.6;border-bottom:1px solid var(--line);padding-bottom:10px}.lg em{color:var(--accent);font-style:normal;font-weight:700}.close{float:right;min-height:32px;padding:4px 10px}.ov{position:fixed;inset:0;display:grid;place-items:center;background:#202744a6;z-index:30;padding:20px;overflow:auto}.ov.lite{z-index:15}.box{background:white;border-radius:22px;padding:26px;width:min(100%,500px);box-shadow:0 20px 80px #1113}.box h2{margin:0 0 12px;font-size:25px;letter-spacing:-.6px}.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.acts button{flex:1}#setup{background:var(--bg)}#setup .box{width:min(100%,980px);display:grid;grid-template-columns: .9fr 1.1fr;padding:0;overflow:hidden;box-shadow:0 18px 60px #38426820}.hero{padding:44px 32px;background:#292e50;color:white;display:flex;flex-direction:column;justify-content:center;gap:18px}.hero h2{font-size:clamp(36px,5vw,62px);line-height:1;letter-spacing:-2px;margin:0}.hero p{color:#c4c9e2;line-height:1.6;margin:0}.hero .eyebrow{color:#bcb5ff}.illustration{display:flex;gap:10px;margin:18px 0}.illustration span{display:grid;place-items:center;width:65px;height:90px;background:white;color:#292e50;font-size:38px;border-radius:10px;box-shadow:0 6px 20px #0003;transform:rotate(-8deg)}.illustration span:nth-child(2){color:#bc345c;transform:rotate(4deg)}.illustration span:nth-child(3){transform:rotate(12deg)}.form{padding:32px}.form h3{margin:18px 0 8px;font-size:15px}.form h3:first-child{margin-top:0}.form p{color:var(--muted)}.pl{display:flex;gap:8px;margin:8px 0}.pl input,.pl select,.cfg select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#f7f8fc;color:var(--ink);padding:9px}.pl input{flex:1;min-width:0}.cfg{display:grid;gap:8px;font-size:13px}.cfg select{width:100%}#sm{color:#a13258;font-size:13px;min-height:16px}#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);max-width:90vw;background:#202744;color:white;border-radius:12px;padding:12px 18px;opacity:0;z-index:40;pointer-events:none;text-align:center}#toast.on{opacity:1}.noanim *{animation:none!important;transition:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:850px){body{grid-template-columns:1fr;grid-template-rows:auto auto minmax(360px,1fr) auto;overflow:auto;padding:10px;gap:10px}.top{grid-column:1;flex-wrap:wrap}.placar{grid-column:1;grid-row:2;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.placar h2{margin:0 0 6px}.sc{grid-template-columns:1fr 1fr;gap:5px}.team{padding:6px;display:block}.team b{display:block;font-size:24px}.mid{padding:8px}.man{grid-column:1/-1}.man p,.hint{display:none}#mn{grid-template-columns:repeat(4,1fr);gap:4px}#mn>div{flex-direction:column;gap:4px;font-size:9px}.sm{--cw:25px}main{grid-row:3;padding:10px;min-height:360px}.bar{grid-row:4}.bar button{padding:8px;font-size:12px}.player{gap:10px}.tools button{font-size:11px;padding:5px 8px}.center{padding:8px}.hero{padding:24px}.form{padding:22px}#setup .box{grid-template-columns:1fr}.illustration{display:none}.hero h2{font-size:38px}.hero{gap:8px}#setup{place-items:start center}.ov{padding:12px}}@media(max-height:720px) and (min-width:851px){body{padding:12px;gap:10px}main{padding:10px;gap:8px}.placar{padding:14px;gap:12px}.hero,.form{padding:24px}}
+</style></head><body>
+<div id="live" class="sr" aria-live="polite" role="status"></div>
+<header class="top"><div><div class="eyebrow">Jogo de cartas</div><h1 class="marca">Truco <span>Mineiro</span></h1></div><div class="tools"><button onclick="drawer('ph')" title="Histórico" aria-label="Histórico">Histórico</button><button onclick="drawer('pr')" title="Regras da jogada" aria-label="Regras da jogada">Regras</button><button id="bs" onclick="snd=!snd;this.textContent=snd?'🔊':'🔇'" title="Som" aria-label="Som">🔊</button><button onclick="anim=!anim;document.body.classList.toggle('noanim',!anim);toast(anim?'Animações ativadas':'Animações reduzidas')" title="Animações" aria-label="Animações">✨</button><button onclick="drop()" title="Simular queda de conexão" aria-label="Simular queda de conexão">📡</button></div></header><aside class="placar"><section><h2>Placar · até 12</h2><div class="sc"><div class="team t0"><small id="n0"></small><b id="s0">0</b></div>
+<div class="team t1"><small id="n1"></small><b id="s1">0</b></div></div>
+</section><div class="mid"><span class="chip" id="val">Vale 2</span><div id="dots" aria-hidden="true"></div></div>
+<section class="man"><h2>Manilhas fixas</h2><p>Da mais forte à mais fraca</p>
+<div id="mn" title="Manilhas fixas, da mais forte à mais fraca" aria-label="Manilhas fixas: Zap, Copas, Espadilha e Pica-fumo"></div></section>
+<p class="hint">As manilhas são fixas. Selecione uma carta da sua mão quando for sua vez.</p></aside><main><div class="opponents"><div class="seat s1" id="st1"><div class="bub" id="b1"></div><span class="nm" id="l1"></span><div class="bk" id="h1"></div></div><div class="seat s0" id="st2"><div class="bub" id="b2"></div><span class="nm" id="l2"></span><div class="bk" id="h2"></div></div><div class="seat s1" id="st3"><div class="bub" id="b3"></div><span class="nm" id="l3"></span><div class="bk" id="h3"></div></div></div><div class="center"><div class="tabletitle" id="roundtitle">Mesa de jogo</div><div class="lane"><label id="lane1">Adversário</label><div class="slot" id="p1"></div></div><div class="lane"><label id="lane2">Parceiro</label><div class="slot" id="p2"></div></div><div class="lane"><label id="lane3">Adversário</label><div class="slot" id="p3"></div></div><div class="lane"><label id="lane0">Você</label><div class="slot" id="p0"></div></div></div><div class="seat s0 player" id="st0"><div class="bub" id="b0"></div><div class="identity"><small id="turnhint">Sua mão</small><span class="nm" id="l0"></span></div><div class="mine" id="h0"></div></div><div id="bn"></div></main>
+<div class="bar"><div id="sg" hidden></div><button id="bt" onclick="trucoBtn()">TRUCO!</button><button id="bc" onclick="coverBtn()">🂠 Cobrir carta</button><button onclick="$('#sg').hidden=!$('#sg').hidden">🤫 Sinais</button></div>
+<aside class="dr" id="pr"><button class="close" onclick="drawer('pr')" aria-label="Fechar">×</button><h3>Regras desta jogada</h3><div id="prb"></div></aside>
+<aside class="dr" id="ph"><button class="close" onclick="drawer('ph')" aria-label="Fechar">×</button><h3>Histórico</h3><div id="phb"></div></aside>
+<div class="ov lite" id="modal" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt"></h2><div id="mb"></div><div class="acts" id="mbtn"></div></div></div>
+<div class="ov" id="conn" hidden><div class="box"><h2>📡 Conexão perdida</h2><p id="cp">A partida foi pausada e o estado está guardado.</p><div class="acts"><button class="ok" onclick="reconnect()">Reconectar</button></div></div></div>
+<div class="ov" id="setup"><div class="box">
+<div class="hero"><div class="eyebrow">Mesa digital · 4 jogadores</div><div class="illustration" aria-hidden="true"><span>♣</span><span>♥</span><span>♠</span></div><h2>Truco<br>Mineiro</h2><p>Quatro jogadores, duas duplas, manilhas fixas. Vence quem chegar a 12 pontos.</p></div>
+<div class="form"><h3>Duplas</h3><p style="margin:0 0 6px;font-size:14px">Dois jogadores em cada dupla. O primeiro da Dupla 1 é você.</p>
+<div class="pl"><input value="Você" maxlength="12" aria-label="Jogador 1"><select aria-label="Dupla do jogador 1"><option value="0">Dupla 1</option><option value="1">Dupla 2</option></select></div>
+<div class="pl"><input value="Bia" maxlength="12" aria-label="Jogador 2"><select aria-label="Dupla do jogador 2"><option value="0">Dupla 1</option><option value="1">Dupla 2</option></select></div>
+<div class="pl"><input value="Caio" maxlength="12" aria-label="Jogador 3"><select aria-label="Dupla do jogador 3"><option value="0">Dupla 1</option><option value="1" selected>Dupla 2</option></select></div>
+<div class="pl"><input value="Dani" maxlength="12" aria-label="Jogador 4"><select aria-label="Dupla do jogador 4"><option value="0">Dupla 1</option><option value="1" selected>Dupla 2</option></select></div>
+<h3>Regras da partida</h3>
+<div class="cfg"><label for="cfgp">Pontuação</label><select id="cfgp"><option value="dobrada">Mão vale 2 · Truco 4 · Seis 6 · Dez 10 · Doze 12 (Mão de Dez)</option><option value="classica">Mão vale 1 · Truco 3 · Seis 6 · Nove 9 · Doze 12 (Mão de Onze)</option></select>
+<label for="cfge">O truco vale pela</label><select id="cfge"><option value="rodada">Rodada atual (tradição mineira)</option><option value="mao">Mão inteira</option></select></div>
+<div id="sm" role="alert"></div><div class="acts"><button class="ok" onclick="iniciar()">Iniciar partida</button></div></div></div></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const RAPIDO=!!window.__TRUCO_RAPIDO__;
+// ===== MOTOR DE REGRAS (início): sem acesso ao DOM, determinístico dado o estado e a entrada (RNF-13, RNF-27) =====
+const SU=['♦','♠','♥','♣'],RK=['4','5','6','7','Q','J','K','A','2','3'];                 // RN-03, RN-04
+const MANILHAS=[{r:0,s:3,n:'Zap'},{r:3,s:2,n:'Copas'},{r:7,s:1,n:'Espadilha'},{r:3,s:0,n:'Pica-fumo'}]; // RN-05: fixas, da mais forte à mais fraca
+const PERFIS={dobrada:{esc:[2,4,6,10,12],esp:10},classica:{esc:[1,3,6,9,12],esp:11}};   // RN-07: escalas de pontos
+const nxt=s=>(s+3)%4;                                                                   // RN-10: sentido anti-horário
+const nm=c=>RK[c.r]+SU[c.s];
+const idxMan=c=>MANILHAS.findIndex(m=>m.r===c.r&&m.s===c.s);
+const eMan=c=>idxMan(c)>=0;
+const P=c=>{const i=idxMan(c);return i>=0?23-i:c.r};                                    // RN-06: força da carta (manilhas 20..23)
+const baralho=()=>{const d=[];for(let s=0;s<4;s++)for(let r=0;r<10;r++)d.push({s,r});return d};
+const aleat=()=>{try{const u=new Uint32Array(1);crypto.getRandomValues(u);return u[0]/4294967296}catch(e){return Math.random()}};
+const embaralhar=(d,rnd=aleat)=>{const a=d.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}; // RNF-12
+const ordemRodada=L=>[L,nxt(L),nxt(nxt(L)),nxt(nxt(nxt(L)))];
+function resolverRodada(table,ord){                                                     // RN-13
+ let top=-2,ws=[];ord.forEach(s=>{const x=table[s],p=x.cv?-1:P(x.c);if(p>top){top=p;ws=[s]}else if(p===top)ws.push(s)});
+ const t=[...new Set(ws.map(s=>s%2))];return t.length>1?{t:'t',s:ws[0],ws}:{t:t[0],s:ws[0],ws}}
+function decidirMao(res){const[a,b,c]=res;if(res.length<2)return null;                  // RN-14: 'x' = mão empatada
+ if(a!=='t'&&a===b)return a;if(a!=='t'&&b==='t')return a;if(a==='t'&&b!=='t')return b;if(res.length===2)return null;
+ if(c!=='t')return c;return a!=='t'?a:'x'}
+const proxVal=(esc,v)=>esc[esc.indexOf(v)+1];                                           // RN-19
+const rotulo=(esc,v)=>['Truco','Seis',esc[3]===10?'Dez':'Nove','Doze'][esc.indexOf(v)-1];
+function modoEspecial(sc,perfil){const e=perfil.esp;                                    // RN-24, RN-26
+ if(sc[0]===e&&sc[1]===e)return{ferro:true,onze:-1};if(sc[0]===e)return{ferro:false,onze:0};if(sc[1]===e)return{ferro:false,onze:1};return{ferro:false,onze:-1}}
+const podeAumentar=(sc,t,val,esc)=>proxVal(esc,val)!==undefined&&sc[t]+val<12;          // RN-22: aceitar já daria a vitória → não aumenta
+const somar=(sc,t,p)=>Math.min(12,sc[t]+p);                                             // RN-16
+function decidirTrucada(w,x){                                                           // RN-18: truco valendo pela rodada decisiva
+ if(w.t!=='t')return{fim:true,w:w.t};
+ if(x.betRound===x.round&&w.ws.some(s=>x.table[s].k<x.trucoAt))return{fim:true,w:1-x.lastRaiser}; // empate com carta anterior ao truco: perde quem pediu por último
+ if(x.round===2)return{fim:true,w:-1};return{fim:false}}
+// ===== MOTOR DE REGRAS (fim) =====
+let G,paused=0,resumeFn,snd=1,AC,detail=0;
+let anim=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const tn=t=>G.tname[t],lab=v=>rotulo(G.cfg.esc,v),dez=()=>G.cfg.esp===10?'Dez':'Onze';
+const sleep=async ms=>{await new Promise(r=>setTimeout(r,RAPIDO?0:anim?ms:ms/4));while(paused)await new Promise(r=>resumeFn=r)};
+function beep(f=440,d=.08){if(!snd)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.04;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function live(t){$('#live').textContent=t}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');live(t);clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function banner(t,ms=1800){const e=$('#bn');e.textContent=t;e.classList.add('on');live(t);clearTimeout(banner.t);banner.t=setTimeout(()=>e.classList.remove('on'),ms)}
+function say(i,t){const e=$('#b'+i);e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1700)}
+function log(t){G.log.push([G.hn,t]);renderLog()}
+function drawer(id){const o=$('#'+id).classList.contains('open');document.querySelectorAll('.dr').forEach(d=>d.classList.remove('open'));if(!o){$('#'+id).classList.add('open');renderLog();renderRules()}}
+function renderLog(){if(!$('#ph').classList.contains('open'))return;$('#phb').innerHTML=G&&G.log.length?G.log.slice().reverse().map(([h,t])=>`<div class="lg"><em>Mão ${h}</em> ${t}</div>`).join(''):'<p>Ainda não há ações registradas além do início da partida.</p>'}
+function renderRules(){if(!$('#pr').classList.contains('open'))return;const g=G,L=[];
+L.push('<b>Manilhas fixas</b> (não há vira): Zap (4♣) &gt; Copas (7♥) &gt; Espadilha (A♠) &gt; Pica-fumo (7♦). Depois: 3, 2, A, K, J, Q, 7, 6, 5, 4; o naipe não conta.');
+if(!g||!g.cfg||!g.hn)L.push('Baralho de 40 cartas (sem 8, 9 e 10). Vence a mão quem fizer 2 de 3 rodadas; 12 pontos vencem a partida.');
+else{const E=g.cfg.esc,esc=E.join(' → ');
+L.push(`<b>Rodada ${Math.min(g.round+1,3)} de 3.</b> `+(g.round==0?'Carta coberta não é permitida na 1ª rodada.':'Você pode jogar uma carta coberta: ela nunca vence e perde para qualquer carta aberta.'));
+if(g.round==1)L.push('Se a 1ª rodada empatou, quem vencer a 2ª leva a mão. Se você venceu a 1ª e a 2ª empatar, a mão é sua.');
+if(g.round==2)L.push('Na 3ª rodada, se empatar, vence quem ganhou a 1ª. Se tudo empatar, ninguém pontua.');
+if(g.fer)L.push(`<b>Mão de Ferro:</b> as duas duplas têm ${g.cfg.esp}. Cartas jogadas no escuro, sem truco e sem cobertas. Quem vencer a mão vence a partida.`);
+else if(g.onze>=0)L.push(`<b>Mão de ${dez()}:</b> ${tn(g.onze)} tem ${g.cfg.esp} pontos. A dupla vê as cartas um do outro e decide jogar (vale ${E[1]}) ou correr (${E[0]} ponto${E[0]>1?'s':''} aos adversários). Não há truco.`);
+else{L.push(`<b>Mão vale ${g.val}.</b> Sequência: ${esc}. Quem aceita pode aumentar depois; quem acabou de pedir, não. Correr dá à outra dupla o valor que a mão tinha antes do pedido.`);
+L.push(g.cfg.escopo=='rodada'?'<b>Truco pela rodada:</b> o pedido vale para a rodada em que foi feito: quem a vencer leva a mão com o valor aceito, mesmo que a outra dupla tivesse ganhado a rodada anterior. Se a carta que empatou já estava na mesa antes do truco, perde a dupla que pediu por último. Depois do pedido aceito não há novo pedido na mesma rodada.':'<b>Truco pela mão:</b> o valor aceito vale para a mão inteira, decidida normalmente em 2 de 3 rodadas.')}}
+if(detail)L.push('<b>Detalhes:</b> o “mão” (à direita de quem dá) joga primeiro e pode manter, passar ao parceiro (uma vez) ou queimar o 1º conjunto de 3 cartas, no máximo 3 recusas. Depois de cada rodada, joga primeiro quem lançou a primeira das cartas mais fortes. O jogo gira no sentido anti-horário e quem dá as cartas passa a vez ao “mão”.');
+$('#prb').innerHTML=L.map(x=>`<p>${x}</p>`).join('')+(detail?'':'<button onclick="detail=1;renderRules()">Explicação completa</button>')}
+const card=(c,hid,cls='',at='')=>hid?`<div class="c back ${cls}" ${at}></div>`:`<div class="c ${c.s%2?'':'r'} ${eMan(c)?'man':''} ${cls}" ${at}><i class="a">${RK[c.r]}<br>${SU[c.s]}</i><i class="m">${SU[c.s]}</i><i class="b">${RK[c.r]}<br>${SU[c.s]}</i></div>`;
+$('#mn').innerHTML=MANILHAS.map(m=>`<div>${card(m,0,'sm')}${m.n}</div>`).join('');
+function setSlot(i,h){const e=$('#p'+i);if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}}
+function render(){const g=G;
+$('#roundtitle').textContent=`Mão ${g.hn} · Rodada ${Math.min(g.round+1,3)} de 3`; $('#turnhint').textContent=g.wait?'Sua vez — escolha uma carta':'Sua mão'; for(let i=0;i<4;i++)$('#lane'+i).textContent=i===0?'Você':g.names[i];
+$('#n0').textContent='Nós · '+g.tname[0];$('#n1').textContent='Eles · '+g.tname[1];$('#s0').textContent=g.score[0];$('#s1').textContent=g.score[1];
+$('#val').textContent='Vale '+g.val+(g.fer?' · Mão de Ferro':g.onze>=0?' · Mão de '+dez():g.cfg.escopo=='rodada'&&g.dec>=0&&g.dec==g.round?' · valendo nesta rodada':'');
+$('#dots').innerHTML=[0,1,2].map(i=>`<span class="dot ${g.res[i]===undefined?'':g.res[i]=='t'?'dt':'d'+g.res[i]}"></span>`).join('');
+for(let i=0;i<4;i++){$('#l'+i).textContent=g.names[i]+(i==g.dealer?' · dá as cartas':i==nxt(g.dealer)?' · mão':'');$('#st'+i).classList.toggle('turn',g.turn==i);
+if(i)$('#h'+i).innerHTML=g.hands[i].map(()=>card(0,1)).join('');
+setSlot(i,g.table[i]?card(g.table[i].c,g.table[i].cv,'drop')+(g.table[i].cv?'<small>coberta</small>':''):'')}
+const m=$('#h0');m.innerHTML=g.hands[0].map((c,k)=>card(c,g.fer,'',`tabindex="0" role="button" aria-label="${g.fer?'Carta '+(k+1)+' (no escuro)':'Jogar '+nm(c)}" onclick="pick(${k})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pick(${k})}"`)).join('');m.classList.toggle('off',!g.wait);
+const nx=proxVal(g.cfg.esc,g.val);$('#bt').textContent=nx?lab(nx).toUpperCase()+'!':'VALE 12';$('#bt').classList.toggle('x',!g.wait||!canRaise(0));$('#bc').classList.toggle('on',!!g.cover);renderRules()}
+function modal(t,b,btns){return new Promise(r=>{$('#mt').textContent=t;$('#mb').innerHTML=b;const a=$('#mbtn');a.innerHTML='';btns.forEach(([l,v,c])=>{const e=document.createElement('button');e.textContent=l;e.className=c||'';e.onclick=()=>{$('#modal').hidden=true;r(v)};a.append(e)});$('#modal').hidden=false;const f=a.querySelector('button');f&&f.focus()})}
+function iniciar(){const R=[...document.querySelectorAll('.pl')],n=R.map(r=>r.querySelector('input').value.replace(/[<>&"]/g,'').trim()),t=R.map(r=>+r.querySelector('select').value),er=m=>$('#sm').textContent=m;
+if(n.some(x=>!x))return er('São necessários quatro jogadores: preencha todos os nomes.');
+if(new Set(n.map(x=>x.toLowerCase())).size<4)return er('Um mesmo jogador não pode estar duas vezes. Use nomes diferentes.');
+if(t.filter(x=>!x).length!=2)return er('Cada dupla precisa ter exatamente dois jogadores.');
+er('');const a=n.filter((_,i)=>!t[i]),b=n.filter((_,i)=>t[i]),pf=PERFIS[$('#cfgp').value]||PERFIS.dobrada;
+G={cfg:{perfil:$('#cfgp').value,esc:pf.esc.slice(),esp:pf.esp,escopo:$('#cfge').value},names:[a[0],b[0],a[1],b[1]],tname:[a.join(' & '),b.join(' & ')],score:[0,0],dealer:Math.floor(aleat()*4),hn:0,log:[],hands:[[],[],[],[]],table:[null,null,null,null],res:[],val:pf.esc[0],onze:-1,round:0,turn:-1,dec:-1,betRound:-1,trucoAt:0,lastRaiser:-1};
+$('#setup').hidden=true;render();log(`Partida iniciada: ${tn(0)} × ${tn(1)}. Placar 0 × 0. Escala ${pf.esc.join('-')}; truco valendo pela ${G.cfg.escopo=='rodada'?'rodada':'mão'}.`);run()}
+async function run(){const g=G;while(Math.max(...g.score)<12)await playHand();await endMatch()}
+function canRaise(t){const g=G;return !g.over&&!g.fer&&g.onze<0&&podeAumentar(g.score,t,g.val,g.cfg.esc)&&g.lastRaiser!==t&&g.betRound!==g.round}
+const hs=cs=>{const s=cs.map(c=>{const p=P(c);return p>=20?12+p-20:p}).sort((a,b)=>b-a);return(s[0]||0)+.6*(s[1]||0)+.3*(s[2]||0)};
+function botMao(set,podePassar){const s=hs(set),r=aleat();if(s>=10.5)return'manter';if(podePassar&&s>=8&&r<.5)return'passar';return s<8||r<.5?'queimar':'manter'}
+function modalMao(set,podePassar,rej){return modal('Você é o mão',`Estas são as suas 3 primeiras cartas. Você pode mantê-las, passá-las ao parceiro (uma vez, sem os adversários verem) ou queimá-las (todos veem). Recusas até agora: ${rej} de 3.<div style="display:flex;gap:6px;margin-top:8px;justify-content:center">`+set.map(c=>card(c,0)).join('')+'</div>',[['Manter','manter','ok'],...(podePassar?[['Passar ao parceiro','passar']]:[]),['Queimar','queimar','no']])}
+async function distribuir(){const g=G,d=embaralhar(baralho()),mao=nxt(g.dealer),par=(mao+2)%4;let i=0;const take=()=>{const x=d.slice(i,i+3);i+=3;return x};
+g.hands=[[],[],[],[]];let passou=false,rej=0,fim=g.fer||g.onze>=0;                      // RN-08, RN-09: mãos especiais não têm passar/queimar
+while(!fim){const set=take();let op='manter';if(rej<3)op=mao===0?await modalMao(set,!passou,rej):botMao(set,!passou);
+if(op==='manter'){g.hands[mao]=set;fim=true}
+else if(op==='passar'){g.hands[par]=set;passou=true;rej++;log(`${g.names[mao]} passou as cartas ao parceiro.`);toast(`${g.names[mao]} passou as cartas ao parceiro.`);await sleep(900)}
+else{rej++;log(`${g.names[mao]} queimou ${set.map(nm).join(' ')}.`);banner(`${g.names[mao]} queimou ${set.map(nm).join(' ')}`,2200);await sleep(1700)}}
+ordemRodada(mao).forEach(s=>{if(!g.hands[s].length)g.hands[s]=take()})}
+async function playHand(){const g=G,ES=g.cfg.esc;g.hn++;
+Object.assign(g,{table:[null,null,null,null],res:[],round:0,val:ES[0],lastRaiser:-1,over:null,cover:0,wait:null,turn:-1,dec:-1,betRound:-1,trucoAt:0});
+const sp=modoEspecial(g.score,g.cfg);g.fer=sp.ferro;g.onze=sp.onze;g.val=sp.onze>=0?ES[1]:ES[0];
+banner(g.fer?'MÃO DE FERRO · cartas no escuro':g.onze>=0?'MÃO DE '+dez().toUpperCase():`Mão ${g.hn} · ${g.names[g.dealer]} dá as cartas`,2000);
+await distribuir();log(`Cartas distribuídas por ${g.names[g.dealer]}. O mão é ${g.names[nxt(g.dealer)]}.`);render();beep(330);await sleep(1500);
+if(!g.fer&&g.hands[2].some(eMan)&&aleat()<.5){say(2,'😉');toast('Seu parceiro piscou: tem manilha!')}
+if(g.onze>=0){g.val=ES[1];const t=g.onze,
+ ok=t==0?await modal('Mão de '+dez(),`Sua dupla tem ${g.cfg.esp}. Veja as cartas do seu parceiro e decida:<div style="display:flex;gap:6px;margin-top:8px">`+g.hands[2].map(c=>card(c,0)).join('')+`</div><p style="font-size:13px">Jogar vale ${ES[1]} pontos. Correr dá ${ES[0]} ponto${ES[0]>1?'s':''} aos adversários.</p>`,[['Jogar','j','ok'],['Correr','c','no']]):(hs(g.hands[1])+hs(g.hands[3])+aleat()*6>20?'j':'c');
+ if(ok=='c'){g.over={w:1-t,pts:ES[0]};log(`${tn(t)} correu da Mão de ${dez()}.`)}else log(`${tn(t)} decidiu jogar a Mão de ${dez()} (vale ${ES[1]}).`)}
+if(g.fer){g.val=ES[0];log('Mão de Ferro: ninguém vê as próprias cartas e não há truco.')}
+let L=nxt(g.dealer);
+for(g.round=0;g.round<3&&!g.over;g.round++){g.table=[null,null,null,null];render();const ord=ordemRodada(L);
+ for(const s of ord){if(g.over)break;g.turn=s;render();await sleep(500);let pl;
+  if(s){if(botPedeTruco(s)){await bet(s%2,s);if(g.over)break;await sleep(400)}pl=botPlay(s)}
+  else{pl=await humanTurn();if(g.over)break}
+  pl.k=g.table.filter(Boolean).length;g.hands[s]=g.hands[s].filter(x=>x!==pl.c);g.table[s]=pl;g.turn=-1;g.cover=0;beep(pl.cv?260:520,.06);
+  log(`${g.names[s]} jogou ${pl.cv?'uma carta coberta':nm(pl.c)}.`);render();await sleep(650)}
+ if(g.over)break;await sleep(500);const w=resolverRodada(g.table,ord);g.res.push(w.t);L=w.s;
+ if(w.t=='t'){log(`Rodada ${g.round+1} empatada.`);banner('Rodada empatada')}else{log(`Rodada ${g.round+1}: ${g.names[w.s]} venceu para ${tn(w.t)}.`);banner(`${g.names[w.s]} levou a rodada`)}
+ render();await sleep(1400);let dc=null;
+ if(g.cfg.escopo=='rodada'&&g.dec===g.round){const r=decidirTrucada(w,g);if(r.fim)dc=r.w<0?'x':r.w;else g.dec=g.round+1}
+ else dc=decidirMao(g.res);
+ if(dc!==null)g.over={w:dc=='x'?-1:dc,pts:g.val}}
+g.turn=-1;const o=g.over;
+if(o.w>=0){g.score[o.w]=somar(g.score,o.w,o.pts);log(`${tn(o.w)} ganhou ${o.pts} ponto${o.pts>1?'s':''}. Placar ${g.score[0]} × ${g.score[1]}.`);banner(`${tn(o.w)} +${o.pts}`,2000);beep(740,.2)}
+else{log('Mão empatada: ninguém pontua.');banner('Mão empatada')}
+render();await sleep(2200);g.dealer=nxt(g.dealer)}
+function botPlay(s){const h=G.hands[s].slice().sort((a,b)=>P(a)-P(b));if(G.fer)return{c:h[aleat()*h.length|0],cv:0};
+const T=G.table.map((x,i)=>x&&{p:x.cv?-1:P(x.c),i}).filter(Boolean),m=Math.max(-1,...T.map(x=>x.p));let c;
+if(!T.length)c=G.round?h[h.length-1]:h[h.length>>1];else{const b=T.reduce((a,x)=>x.p>a.p?x:a);c=b.i%2==s%2?h[0]:(h.find(x=>P(x)>b.p)||h[0])}
+return{c,cv:G.round>0&&T.length>0&&P(c)<m&&aleat()<.4}}
+function botPedeTruco(s){const g=G,t=s%2;if(!canRaise(t))return false;const h=g.hands[s];
+const opp=g.table.map((x,i)=>x&&i%2!==t?(x.cv?-1:P(x.c)):null).filter(v=>v!==null),om=opp.length?Math.max(...opp):-1,v=hs(h),vence=g.cfg.escopo=='mao'||h.some(c=>P(c)>om);
+return aleat()<(vence?(v>16?.3:v>13?.1:.04):.02)}
+function humanTurn(){const g=G;return new Promise(async res=>{while(1){const a=await new Promise(r=>{g.wait=r;render()});g.wait=null;
+if(a.truco){await bet(0,0);render();if(g.over)return res()}else{render();return res({c:g.hands[0][a.k],cv:a.cv})}}})}
+function pick(k){if(!G||!G.wait)return toast('Não é sua vez de jogar.');if(G.cover&&(G.round==0||G.fer))return toast('Carta coberta não está disponível agora.');G.wait({k,cv:!!G.cover})}
+function coverBtn(){if(!G||!G.hn)return;if(G.round==0||G.fer)return toast('Carta coberta não está disponível na 1ª rodada nem na Mão de Ferro.');G.cover=!G.cover;render()}
+function trucoBtn(){const g=G;if(!g||!g.wait)return toast('Você só pode pedir aumento na sua vez.');if(g.fer||g.onze>=0)return toast('Truco não é permitido nesta mão.');
+if(!proxVal(g.cfg.esc,g.val))return toast('A mão já vale 12, o valor máximo.');if(g.lastRaiser===0)return toast('Sua dupla fez o último pedido. Aguarde os adversários.');
+if(g.betRound===g.round)return toast('Já houve um pedido aceito nesta rodada.');if(!podeAumentar(g.score,0,g.val,g.cfg.esc))return toast('Sua dupla já venceria a partida com o valor atual: não é permitido aumentar.');g.wait({truco:1})}
+async function bet(t,seat){const g=G,ES=g.cfg.esc;let nv=proxVal(ES,g.val);g.trucoAt=g.table.filter(Boolean).length;
+while(1){const o=1-t,sp=t==0?seat:(g.turn%2==1?g.turn:1),pode=nv<12&&g.score[o]+nv<12;say(sp,lab(nv)+'!');beep(200,.3);log(`${tn(t)} pediu ${lab(nv).toLowerCase()} (${nv}).`);banner(lab(nv).toUpperCase()+'!',1500);await sleep(900);
+const esc=g.cfg.escopo=='rodada'?`quem vencer esta rodada leva a mão valendo ${nv}`:`a mão passa a valer ${nv}`;
+const d=o==0?await modal('🗣️ '+lab(nv)+'!',`${tn(t)} pediu ${lab(nv).toLowerCase()}: ${esc}. Se você correr, os adversários ganham ${g.val} ponto${g.val>1?'s':''}.`,[[`Aceitar (${nv})`,'acc','ok'],...(pode?[['Aumentar para '+proxVal(ES,nv),'rs']]:[]),['Correr','run','no']]):botAns(nv,pode);
+if(d=='run'){g.over={w:t,pts:g.val};log(`${tn(o)} correu. ${tn(t)} ganha ${g.val}.`);say(o==0?0:1,'Corro!');render();return}
+if(d=='acc'){g.val=nv;g.lastRaiser=t;g.betRound=g.round;if(g.cfg.escopo=='rodada')g.dec=g.round;log(`${tn(o)} aceitou. Mão vale ${nv}.`);say(o==0?0:1,'Quero!');render();await sleep(600);return}
+g.val=nv;log(`${tn(o)} aceitou e aumentou.`);t=o;nv=proxVal(ES,nv);g.lastRaiser=t;render()}}
+function botAns(nv,pode){const h=Math.max(hs(G.hands[1]),hs(G.hands[3]))+aleat()*3-1.5,th=8+nv*.6;return h>th+3&&pode&&aleat()<.5?'rs':h>th?'acc':'run'}
+function sign(i){const S=['😉 Piscar: tenho o Zap','🤨 Sobrancelhas: tenho Copas','😛 Língua na bochecha: tenho Espadilha','👅 Ponta da língua: tenho Pica-fumo','😮 Beiço: peça truco','🤷 Ombros: estou fraco'];$('#sg').hidden=1;
+if(!G||!G.hn)return;if(G.fer)return toast('Sinal indisponível na Mão de Ferro.');say(0,S[i].slice(0,2));toast('Sinal enviado ao parceiro: '+S[i].slice(3))}
+$('#sg').innerHTML=['😉 Piscar','🤨 Sobrancelhas','😛 Língua na bochecha','👅 Ponta da língua','😮 Beiço','🤷 Ombros'].map((t,i)=>`<button onclick="sign(${i})">${t}</button>`).join('');
+function drop(){if(!G||!G.hn)return;paused=1;$('#cp').textContent='A partida foi pausada e o estado está guardado.';$('#conn').hidden=0}
+function reconnect(){$('#conn').hidden=1;paused=0;resumeFn&&resumeFn();toast(`Reconectado. Estado restaurado: mão ${G.hn}, placar ${G.score[0]} × ${G.score[1]}.`);render()}
+async function endMatch(){const g=G,w=g.score[0]>=12?0:1;log(`Partida encerrada. ${tn(w)} venceu por ${g.score[0]} × ${g.score[1]}.`);
+let v;do{v=await modal(w==0?'🏆 Sua dupla venceu!':'Fim de jogo',`${tn(w)} venceu. Placar final: ${g.score[0]} × ${g.score[1]}.`,[['Nova partida','n','ok'],['Ver histórico','h']]);if(v=='h')drawer('ph')}while(v=='h');
+$('#setup').hidden=0;$('#ph').classList.remove('open');G=null}
+</script></body></html>
