@@ -1,4 +1,4 @@
-# Truco Mineiro em Duplas
+# Truco Mineiro - ADSS
 
 
 Projeto acadêmico da disciplina de Analise de Sistemas de Software de um jogo de **Truco Mineiro**, com quatro participantes distribuídos em duas duplas. A aplicação funciona localmente no navegador: uma pessoa joga e os outros três participantes são controlados pelo próprio programa.
@@ -20,6 +20,6 @@ A descrição detalhada está em [`docs/RegrasDeNegocio.md`](docs/RegrasDeNegoci
 
 - **HTML:** estrutura da página.
 - **CSS:** aparência, organização e animações.
-- **JavaScript puro (vanilla):** regras, turnos, bots e interação. O código foi mantido sem frameworks e sem bibliotecas externas.
+- **JavaScript puro (vanilla):** regras, turnos, bots e interação. 
 
 
